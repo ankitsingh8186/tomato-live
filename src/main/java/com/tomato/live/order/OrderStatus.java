@@ -1,0 +1,22 @@
+package com.tomato.live.order;
+
+import java.util.EnumSet;
+import java.util.Map;
+import java.util.Set;
+
+public enum OrderStatus {
+    PLACED, ACCEPTED, READY, PICKED_UP, DELIVERED, CANCELLED;
+
+    private static final Map<OrderStatus, Set<OrderStatus>> TRANSITIONS = Map.of(
+            PLACED, EnumSet.of(ACCEPTED, CANCELLED),
+            ACCEPTED, EnumSet.of(READY, CANCELLED),
+            READY, EnumSet.of(PICKED_UP, CANCELLED),
+            PICKED_UP, EnumSet.of(DELIVERED),
+            DELIVERED, EnumSet.noneOf(OrderStatus.class),
+            CANCELLED, EnumSet.noneOf(OrderStatus.class)
+    );
+
+    public boolean canTransitionTo(OrderStatus next) {
+        return TRANSITIONS.get(this).contains(next);
+    }
+}

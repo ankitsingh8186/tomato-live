@@ -1,0 +1,78 @@
+server:
+  port: ${PORT:8080}
+  shutdown: graceful
+
+spring:
+  application:
+    name: tomato-live
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/tomato}
+    username: ${DATABASE_USER:tomato}
+    password: ${DATABASE_PASSWORD:tomato}
+    hikari:
+      maximum-pool-size: ${DB_POOL_SIZE:30}
+      connection-timeout: 3000
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+        format_sql: false
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      timeout: 2s
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USER:guest}
+    password: ${RABBITMQ_PASSWORD:guest}
+    listener:
+      simple:
+        default-requeue-rejected: true
+        concurrency: 2
+        max-concurrency: 8
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+springdoc:
+  swagger-ui:
+    path: /docs
+    operations-sorter: alpha
+  api-docs:
+    path: /v3/api-docs
+
+app:
+  admin:
+    email: ${ADMIN_EMAIL:}
+    password: ${ADMIN_PASSWORD:}
+  jwt:
+    secret: ${JWT_SECRET:change-this-jwt-secret-to-at-least-32-characters}
+    expiration-minutes: ${JWT_EXPIRATION_MINUTES:1440}
+  eval:
+    enabled: ${EVAL_ENABLED:false}
+  webhook:
+    secret: ${WEBHOOK_SECRET:whsec_aiopen_r2_test}
+    tolerance-seconds: ${WEBHOOK_TOLERANCE_SECONDS:300}
+  dispatch:
+    radius-km: ${DISPATCH_RADIUS_KM:5}
+    offer-timeout-seconds: ${OFFER_TIMEOUT_SECONDS:30}
+    recovery-scan-ms: ${DISPATCH_RECOVERY_SCAN_MS:5000}
+    expiry-scan-ms: ${OFFER_EXPIRY_SCAN_MS:1000}
+  rider:
+    silent-seconds: ${RIDER_SILENT_SECONDS:60}

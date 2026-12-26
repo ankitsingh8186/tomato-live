@@ -1,0 +1,11 @@
+package com.tomato.live.support;
+
+public enum DelayReason {
+    PAYMENT_PENDING,
+    RESTAURANT_CONFIRMATION,
+    RESTAURANT_PREPARATION,
+    DISPATCH_SUPPLY,
+    RIDER_TRAVEL,
+    NOT_CURRENTLY_LATE,
+    INSUFFICIENT_DATA
+}
